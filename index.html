@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ece Beauty | Premium Güzellik Merkezi Eyüpsultan</title>
+  <meta name="description" content="Ece Beauty için hazırlanmış ultra premium güzellik merkezi web sitesi. Eyüpsultan'da lazer, kaş, kirpik, kalıcı makyaj, manikür ve pedikür hizmetleri." />
+  <meta name="theme-color" content="#090508" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="Ece Beauty | Premium Güzellik Merkezi" />
+  <meta property="og:description" content="Modern estetik dokunuşlar, premium atmosfer ve randevu odaklı güzellik deneyimi." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg:#070408;
+      --bg-2:#100712;
+      --panel:rgba(255,255,255,.07);
+      --panel-2:rgba(255,255,255,.11);
+      --text:#fff5f6;
+      --muted:#ddcdd0;
+      --line:rgba(255,255,255,.12);
+      --red:#ff2e4d;
+      --red-2:#ff5e78;
+      --rose:#ff8fa3;
+      --gold:#f1c58b;
+      --shadow:0 30px 80px rgba(0,0,0,.46);
+      --glow:0 0 30px rgba(255,46,77,.18),0 0 80px rgba(255,46,77,.10);
+      --radius:28px;
+      --max:1220px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(255,46,77,.18), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(255,94,120,.13), transparent 24%),
+        radial-gradient(circle at 48% 100%, rgba(241,197,139,.06), transparent 34%),
+        linear-gradient(180deg,#080408 0%,#09060b 28%,#070408 100%);
+      font-family:Georgia, 'Times New Roman', serif;
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    h1,h2,h3,h4,p{margin:0}
+
+    .display{font-family:Georgia, 'Times New Roman', serif; letter-spacing:.02em}
+    .sans{font-family:Arial, Helvetica, sans-serif}
+    .script{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive}
+
+    .bg-effects,.laser-layer,.stars-layer{position:fixed;inset:0;pointer-events:none}
+    .bg-effects{z-index:-4}
+    .laser-layer{z-index:-3;opacity:.95;mix-blend-mode:screen}
+    .stars-layer{z-index:-2}
+
+    .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26;animation:float 12s ease-in-out infinite}
+    .orb.o1{width:320px;height:320px;left:-60px;top:40px;background:rgba(255,46,77,.28)}
+    .orb.o2{width:260px;height:260px;right:-60px;top:260px;background:rgba(255,94,120,.22);animation-delay:-4s}
+    .orb.o3{width:240px;height:240px;left:38%;bottom:-60px;background:rgba(241,197,139,.12);animation-delay:-8s}
+
+    .grid-noise{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 86%);
+    }
+
+    .laser{
+      position:absolute; height:2px; width:56vw; max-width:820px;
+      background:linear-gradient(90deg, rgba(255,46,77,0), rgba(255,119,139,.95), rgba(255,46,77,0));
+      box-shadow:0 0 14px rgba(255,46,77,.9),0 0 34px rgba(255,46,77,.36);
+      transform:rotate(-14deg);
+      opacity:.45;
+      animation:laserMove 4.4s linear infinite;
+    }
+    .laser.l1{top:14%; left:-10%; animation-delay:0s}
+    .laser.l2{top:24%; right:-16%; transform:rotate(13deg); width:48vw; animation-delay:2.6s}
+    .laser.l3{top:46%; left:10%; width:64vw; transform:rotate(-7deg); animation-delay:4.2s}
+    .laser.l4{top:68%; right:-6%; width:45vw; transform:rotate(9deg); animation-delay:6.2s}
+
+    .spark{
+      position:absolute; width:4px; height:4px; border-radius:50%; background:#fff;
+      box-shadow:0 0 16px rgba(255,255,255,.9),0 0 26px rgba(255,46,77,.7);
+      opacity:.6; animation:sparkle 4.8s linear infinite;
+    }
+    .spark:nth-child(5){top:18%; left:22%; animation-delay:.4s}
+    .spark:nth-child(6){top:28%; right:14%; animation-delay:1.4s}
+    .spark:nth-child(7){top:52%; left:66%; animation-delay:2.2s}
+    .spark:nth-child(8){top:72%; left:18%; animation-delay:3.2s}
+
+    .star{
+      position:absolute; width:160px; height:2px; transform:rotate(-28deg);
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0));
+      filter:drop-shadow(0 0 18px rgba(255,255,255,.85)); opacity:0; animation:meteor 9s linear infinite;
+    }
+    .star.s1{top:10%; left:72%; animation-delay:0s}
+    .star.s2{top:22%; left:56%; width:210px; animation-delay:3s}
+    .star.s3{top:8%; left:28%; width:130px; animation-delay:6s}
+
+    .container{width:min(var(--max), calc(100% - 34px)); margin:auto}
+
+    .navbar{
+      position:fixed; top:16px; left:50%; transform:translateX(-50%);
+      width:min(1280px, calc(100% - 24px)); z-index:60; transition:.35s ease;
+    }
+    .nav-shell{
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:14px 18px; border-radius:999px;
+      background:rgba(8,5,9,.52); backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.12); box-shadow:0 12px 34px rgba(0,0,0,.28);
+    }
+    .brand{display:flex; align-items:center; gap:14px}
+    .brand-mark{
+      width:46px;height:46px;border-radius:50%;position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.32), rgba(255,46,77,.16) 38%, rgba(255,94,120,.14) 62%, rgba(255,255,255,.04));
+      box-shadow:var(--glow);
+    }
+    .brand-mark::before,.brand-mark::after{
+      content:""; position:absolute; inset:12px 18px; border-radius:999px; background:linear-gradient(180deg,#fff,rgba(255,255,255,.18));
+      transform:rotate(35deg);
+    }
+    .brand-mark::after{transform:rotate(-35deg)}
+    .brand-text small{display:block; font:11px Arial,Helvetica,sans-serif; color:var(--muted); letter-spacing:.24em; text-transform:uppercase}
+    .brand-text strong{display:block; font-size:17px; letter-spacing:.06em}
+
+    .nav-links{display:flex; gap:22px; flex-wrap:wrap}
+    .nav-links a{font:13px Arial,Helvetica,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#f5e9eb; opacity:.86}
+    .nav-links a:hover{opacity:1}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 24px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+      font:12px Arial,Helvetica,sans-serif; letter-spacing:.18em; text-transform:uppercase;
+      transition:.3s ease; position:relative; overflow:hidden;
+      backdrop-filter:blur(18px);
+    }
+    .btn::before{
+      content:""; position:absolute; inset:1px; border-radius:999px;
+      background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+      opacity:.9; z-index:0;
+    }
+    .btn > *,.btn{isolation:isolate}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{
+      color:white; border:none;
+      background:linear-gradient(135deg, #ff2447, #ff5f78 52%, #ff8ca1 100%);
+      box-shadow:0 18px 44px rgba(255,46,77,.34), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .btn.primary::before{background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.02));}
+    .btn.secondary{
+      background:rgba(255,255,255,.05); color:var(--text);
+      box-shadow:0 12px 30px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .hero{
+      min-height:100vh; display:flex; align-items:center; position:relative;
+      padding:132px 0 80px;
+    }
+
+    .hero-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:34px; align-items:end}
+
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px; margin-bottom:20px;
+      padding:10px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04); box-shadow:var(--glow);
+      font:12px Arial,Helvetica,sans-serif; letter-spacing:.18em; text-transform:uppercase;
+    }
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--rose)); box-shadow:0 0 16px rgba(255,46,77,.9)}
+
+    .hero-copy h1{font-size:clamp(3rem, 6.6vw, 6.2rem); line-height:.93; letter-spacing:-.035em; max-width:760px}
+    .hero-copy h1 .line2{display:block; margin-top:.09em; background:linear-gradient(135deg,#fff 0%, #ffd2d9 30%, #ff8c9e 70%, #f7dcb9 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero-copy h1 .script{display:block; font-size:.45em; margin:.16em 0 .08em; color:#ffd1d7; font-weight:400}
+    .hero-copy p{max-width:700px; margin-top:24px; font:18px/1.9 Arial,Helvetica,sans-serif; color:var(--muted)}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px}
+
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; max-width:770px}
+    .stat{
+      padding:20px 18px; border-radius:24px; overflow:hidden; position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.11); box-shadow:var(--shadow);
+    }
+    .stat::after{content:""; position:absolute; inset:auto -20px -30px auto; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle, rgba(255,46,77,.18), transparent 70%)}
+    .stat strong{display:block; font-size:30px}
+    .stat span{display:block; margin-top:8px; color:var(--muted); font:14px/1.6 Arial,Helvetica,sans-serif}
+
+    .hero-visual{position:relative; min-height:720px; display:flex; align-items:flex-end; justify-content:flex-end}
+    .visual-card{
+      width:min(100%, 560px); min-height:700px; position:relative; overflow:hidden;
+      border-radius:38px; border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 60% 16%, rgba(255,255,255,.14), transparent 24%),
+        radial-gradient(circle at 72% 22%, rgba(255,46,77,.16), transparent 24%),
+        linear-gradient(145deg,#110811 0%, #170a13 40%, #0b0710 100%);
+      box-shadow:0 36px 100px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .visual-card::before{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), transparent 42%, rgba(0,0,0,.18));
+      z-index:0;
+    }
+    .needle{
+      position:absolute; top:44px; right:34px; width:110px; height:2px;
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0));
+      box-shadow:0 0 18px rgba(255,255,255,.95),0 0 26px rgba(255,46,77,.45);
+      transform:rotate(32deg); z-index:2;
+    }
+    .beauty-glow{
+      position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 52% 26%, rgba(255,255,255,.12), transparent 14%),
+        radial-gradient(circle at 52% 34%, rgba(255,46,77,.16), transparent 16%),
+        radial-gradient(circle at 50% 56%, rgba(255,255,255,.05), transparent 22%);
+    }
+    .beauty-shape{
+      position:absolute; left:50%; bottom:0; transform:translateX(-50%); z-index:1;
+      width:78%; height:88%;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(255,235,235,.74) 0 5%, transparent 7%),
+        radial-gradient(ellipse at 50% 21%, #241019 0 15%, transparent 16%),
+        radial-gradient(ellipse at 50% 48%, #1b0d16 0 24%, transparent 25%),
+        radial-gradient(ellipse at 50% 84%, #120812 0 30%, transparent 31%);
+      clip-path:polygon(46% 3%, 56% 5%, 63% 12%, 67% 24%, 73% 52%, 81% 100%, 19% 100%, 27% 52%, 33% 24%, 37% 12%);
+      filter:drop-shadow(0 0 34px rgba(255,46,77,.16));
+      opacity:.95;
+    }
+
+    .overlay-boxes{position:absolute; left:24px; right:24px; bottom:24px; z-index:4; display:grid; gap:14px}
+    .quote-card,.mini-card{
+      background:rgba(10,7,12,.72); border:1px solid rgba(255,255,255,.11); backdrop-filter:blur(18px); box-shadow:var(--shadow)
+    }
+    .quote-card{padding:22px 24px; border-radius:28px}
+    .quote-card .label{font:12px Arial,Helvetica,sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ffd1d7}
+    .quote-card h3{margin-top:12px; font-size:31px; line-height:1.12}
+    .quote-card p{margin-top:10px; color:var(--muted); font:15px/1.8 Arial,Helvetica,sans-serif}
+    .mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .mini-card{padding:16px 18px; border-radius:22px}
+    .mini-card strong{display:block; font-size:29px}
+    .mini-card span{display:block; margin-top:8px; color:var(--muted); font:14px/1.6 Arial,Helvetica,sans-serif}
+
+    section{position:relative; padding:110px 0}
+    .section-head{display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:end; margin-bottom:38px}
+    .section-head .tag{display:inline-block; margin-bottom:16px; font:12px Arial,Helvetica,sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#ffd4d9}
+    .section-head h2{font-size:clamp(2.2rem, 5vw, 4.5rem); line-height:1; max-width:580px}
+    .section-head p{font:17px/1.9 Arial,Helvetica,sans-serif; color:var(--muted); max-width:720px}
+
+    .divider{height:1px; margin:0 auto 36px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), rgba(255,46,77,.44), rgba(255,255,255,.22), transparent)}
+
+    .signature-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:22px}
+    .glass{
+      position:relative; padding:30px; border-radius:32px; overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.11); box-shadow:var(--shadow);
+    }
+    .glass::before{content:""; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.06), transparent 40%, transparent 62%, rgba(255,255,255,.03)); pointer-events:none}
+    .signature-copy h3{font-size:35px; line-height:1.12; max-width:590px}
+    .signature-copy p{margin-top:18px; color:var(--muted); font:16px/1.9 Arial,Helvetica,sans-serif}
+    .pill-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+    .pill{padding:10px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); font:13px Arial,Helvetica,sans-serif; letter-spacing:.08em}
+    .value-stack{display:grid; gap:16px}
+    .value-item{padding:20px 22px; border-radius:24px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04)}
+    .value-item strong{display:block; font-size:34px}
+    .value-item span{display:block; margin-top:10px; color:var(--muted); font:14px/1.65 Arial,Helvetica,sans-serif}
+
+    .services{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+    .service{
+      min-height:250px; padding:26px; border-radius:30px; position:relative; overflow:hidden;
+      border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      transition:.35s ease; box-shadow:var(--shadow)
+    }
+    .service:hover{transform:translateY(-7px); box-shadow:0 36px 80px rgba(0,0,0,.36),0 0 36px rgba(255,46,77,.08)}
+    .service::after{content:""; position:absolute; inset:auto -20px -20px auto; width:160px; height:160px; border-radius:50%; background:radial-gradient(circle, rgba(255,46,77,.2), transparent 68%)}
+    .service .no{font:12px Arial,Helvetica,sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ffd2d8}
+    .service h3{margin-top:16px; font-size:31px}
+    .service p{margin-top:14px; color:var(--muted); font:15px/1.8 Arial,Helvetica,sans-serif}
+
+    .experience-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+    .experience-card{padding:30px; border-radius:32px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+    .experience-card h3{font-size:32px; max-width:450px}
+    .experience-card p{margin-top:14px; color:var(--muted); font:15px/1.85 Arial,Helvetica,sans-serif}
+    .experience-list{display:grid; gap:14px; margin-top:24px}
+    .experience-list div{padding:15px 16px; border-radius:20px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); font:15px Arial,Helvetica,sans-serif}
+
+    .showcase{display:grid; grid-template-columns:1.15fr .85fr; gap:20px}
+    .showcase-main,.showcase-side>div{
+      position:relative; overflow:hidden; border-radius:32px; border:1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)),
+        radial-gradient(circle at 22% 20%, rgba(255,46,77,.20), transparent 26%),
+        radial-gradient(circle at 78% 26%, rgba(255,143,163,.14), transparent 24%),
+        linear-gradient(145deg,#150913,#0d0810 62%, #150911);
+      box-shadow:var(--shadow)
+    }
+    .showcase-main{min-height:620px; padding:34px; display:flex; flex-direction:column; justify-content:space-between}
+    .showcase-side{display:grid; gap:20px}
+    .frame-tag{font:12px Arial,Helvetica,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:#ffd4d8}
+    .showcase-main h3,.showcase-side h3{margin-top:14px; font-size:33px}
+    .showcase-main p,.showcase-side p{margin-top:12px; color:var(--muted); font:15px/1.85 Arial,Helvetica,sans-serif}
+    .beauty-abstract{position:absolute; inset:auto 0 0 0; height:60%; background:radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.16), transparent 30%), linear-gradient(180deg, transparent, rgba(0,0,0,.28))}
+    .beauty-abstract::before{
+      content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:68%; height:92%;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(255,235,235,.72) 0 5%, transparent 7%),
+        radial-gradient(ellipse at 50% 23%, #26111b 0 16%, transparent 17%),
+        radial-gradient(ellipse at 50% 48%, #190d16 0 24%, transparent 25%),
+        radial-gradient(ellipse at 50% 84%, #130914 0 30%, transparent 31%);
+      clip-path:polygon(47% 3%, 56% 4%, 64% 12%, 69% 26%, 74% 54%, 81% 100%, 19% 100%, 26% 54%, 31% 26%, 36% 12%);
+      filter:drop-shadow(0 0 32px rgba(255,46,77,.18));
+    }
+
+    .reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .review{padding:26px; border-radius:28px; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+    .review .stars{font-size:18px; letter-spacing:.14em; color:#ffd899}
+    .review h3{margin-top:14px; font-size:28px}
+    .review p{margin-top:12px; color:var(--muted); font:15px/1.85 Arial,Helvetica,sans-serif}
+    .review small{display:block; margin-top:18px; font:12px Arial,Helvetica,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#ffd0d6}
+
+    .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:22px}
+    .hours-list{display:grid; gap:12px; margin-top:24px}
+    .hour{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 16px; border-radius:18px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); font:15px Arial,Helvetica,sans-serif}
+    .contact-box p{margin-top:14px; color:var(--muted); font:15px/1.85 Arial,Helvetica,sans-serif}
+    .contact-lines{display:grid; gap:14px; margin-top:24px}
+    .line{padding:16px 18px; border-radius:18px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04)}
+    .line strong{display:block; font:13px Arial,Helvetica,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#ffd1d7}
+    .line span{display:block; margin-top:8px; font:15px/1.6 Arial,Helvetica,sans-serif}
+    .map{margin-top:22px; border-radius:28px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+    .map iframe{width:100%; height:380px; border:0; filter:grayscale(1) invert(.92) contrast(1.12) saturate(.6)}
+
+    .faq{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .faq-item{padding:24px; border-radius:26px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+    .faq-item h3{font-size:26px}
+    .faq-item p{margin-top:12px; color:var(--muted); font:15px/1.8 Arial,Helvetica,sans-serif}
+
+    .cta{
+      padding:44px; border-radius:38px; border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,46,77,.2), transparent 22%),
+        radial-gradient(circle at 84% 24%, rgba(255,143,163,.16), transparent 18%),
+        linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:0 36px 100px rgba(0,0,0,.48)
+    }
+    .cta h2{font-size:clamp(2.2rem, 4vw, 4.8rem); line-height:1}
+    .cta p{margin-top:16px; max-width:780px; color:var(--muted); font:17px/1.9 Arial,Helvetica,sans-serif}
+
+    footer{padding:38px 0 120px}
+    .footer-inner{display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:24px; border-top:1px solid rgba(255,255,255,.1)}
+    .footer-inner p{color:var(--muted); font:15px/1.7 Arial,Helvetica,sans-serif}
+    .footer-links{display:flex; gap:18px; flex-wrap:wrap; font:14px Arial,Helvetica,sans-serif; color:#f2e7e8}
+
+    .sticky{position:fixed; right:18px; bottom:18px; z-index:80; display:grid; gap:12px}
+    .float-icon{font-size:14px; opacity:.95; margin-right:2px}
+    .float{
+      gap:8px;
+      min-width:64px; height:60px; padding:0 20px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+      background:rgba(10,7,12,.78); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(20px);
+      box-shadow:0 18px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08); color:#fff; font:12px Arial,Helvetica,sans-serif; letter-spacing:.14em; text-transform:uppercase; transition:.28s ease;
+      position:relative; overflow:hidden;
+    }
+    .float::before{
+      content:""; position:absolute; inset:1px; border-radius:999px;
+      background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+    }
+    .float:hover{transform:translateY(-3px) scale(1.02)}
+    .float.primary{background:linear-gradient(135deg, #25d366, #18a758); border:none; box-shadow:0 18px 40px rgba(37,211,102,.34), inset 0 1px 0 rgba(255,255,255,.18)}
+    .float.call{background:linear-gradient(135deg, #ff2447, #ff5f78); border:none; box-shadow:0 18px 40px rgba(255,46,77,.32), inset 0 1px 0 rgba(255,255,255,.16)}
+
+    .reveal{opacity:0; transform:translateY(32px); transition:opacity .85s ease, transform .85s ease}
+    .reveal.show{opacity:1; transform:none}
+    .hide-nav{transform:translate(-50%, -130%)}
+
+    @keyframes laserMove{
+      0%,100%{opacity:.2; transform:translateX(0) rotate(-14deg) scaleX(.98)}
+      35%{opacity:.75; transform:translateX(42px) rotate(-14deg) scaleX(1.02)}
+      65%{opacity:.5; transform:translateX(-18px) rotate(-14deg) scaleX(1)}
+    }
+      50%{opacity:.58; transform:translateX(30px) rotate(-14deg)}
+    }
+    @keyframes sparkle{0%,100%{opacity:.15; transform:scale(.6)}50%{opacity:.95; transform:scale(1.4)}}
+    @keyframes meteor{0%,76%,100%{opacity:0; transform:translate3d(0,0,0) rotate(-28deg)}78%{opacity:1}90%{opacity:1}100%{opacity:0; transform:translate3d(-420px, 260px, 0) rotate(-28deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+    @media (max-width:1080px){
+      .nav-links{display:none}
+      .hero-grid,.section-head,.signature-grid,.services,.experience-grid,.showcase,.reviews,.contact-grid,.faq{grid-template-columns:1fr}
+      .hero-visual{min-height:600px}
+      .stats{grid-template-columns:1fr 1fr}
+      .showcase-main{min-height:480px}
+    }
+
+    @media (max-width:720px){
+      .navbar{top:10px}
+      .nav-shell{padding:12px 14px; border-radius:24px}
+      .brand-text small{font-size:10px}
+      .brand-text strong{font-size:15px}
+      .hero{padding-top:108px; min-height:auto}
+      .hero-grid{gap:22px}
+      .eyebrow{margin-bottom:16px; padding:9px 14px; font-size:10px; letter-spacing:.16em}
+      .hero-copy h1{font-size:clamp(2.3rem, 10vw, 3.5rem); line-height:.96; letter-spacing:-.03em}
+      .hero-copy p{font-size:15px; line-height:1.8; margin-top:18px}
+      .stats{grid-template-columns:1fr; gap:12px; margin-top:22px}
+      .stat{padding:18px 16px; border-radius:22px}
+      .stat strong{font-size:26px}
+      .stat span{font-size:13px; line-height:1.55}
+      .visual-card{min-height:540px; border-radius:30px}
+      .quote-card{padding:18px 18px 19px; border-radius:22px}
+      .quote-card .label{font-size:10px; letter-spacing:.18em}
+      .quote-card h3{font-size:23px; line-height:1.14}
+      .quote-card p{font-size:13px; line-height:1.7}
+      .mini-grid{grid-template-columns:1fr; gap:10px}
+      .mini-card{padding:14px 16px; border-radius:18px}
+      .mini-card strong{font-size:24px}
+      .mini-card span{font-size:13px; line-height:1.55}
+      .section-head{gap:16px; margin-bottom:26px}
+      .section-head .tag{margin-bottom:12px; font-size:10px; letter-spacing:.16em}
+      .section-head h2{font-size:clamp(2rem, 8vw, 2.8rem); line-height:1.02}
+      .section-head p{font-size:14px; line-height:1.78}
+      .cta,.glass,.service,.experience-card,.review,.faq-item{padding:20px}
+      .signature-copy h3,.experience-card h3,.showcase-main h3,.showcase-side h3,.review h3,.faq-item h3{font-size:24px; line-height:1.12}
+      .signature-copy p,.experience-card p,.showcase-main p,.showcase-side p,.review p,.faq-item p,.contact-box p{font-size:14px; line-height:1.78}
+      .service{min-height:auto; padding:22px}
+      .service h3{font-size:25px}
+      .service p{font-size:14px; line-height:1.75}
+      .showcase-main{min-height:420px; padding:22px; border-radius:26px}
+      .showcase-side>div{padding:22px !important; border-radius:26px}
+      .hours-list{gap:10px; margin-top:18px}
+      .hour{padding:12px 14px; border-radius:16px; font-size:14px}
+      .line{padding:14px 16px; border-radius:16px}
+      .line strong{font-size:11px; letter-spacing:.16em}
+      .line span{font-size:14px}
+      .map iframe{height:300px}
+      .hero-actions{flex-direction:column; gap:10px}
+      .btn,.float{width:100%; min-height:54px; font-size:11px; letter-spacing:.14em}
+      .sticky{left:14px; right:14px; bottom:14px; grid-template-columns:1fr 1fr; gap:10px}
+      footer{padding-bottom:108px}
+      .laser.l2,.laser.l4,.star.s2{display:none}
+    }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BeautySalon",
+    "name":"Ece Beauty",
+    "telephone":"+90 538 436 77 46",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"Çırçır, Uludağ Cd. No:5",
+      "addressLocality":"Eyüpsultan",
+      "addressRegion":"İstanbul",
+      "postalCode":"34060",
+      "addressCountry":"TR"
+    },
+    "sameAs":["https://www.instagram.com/ecesubeautystudio/"],
+    "aggregateRating":{
+      "@type":"AggregateRating",
+      "ratingValue":"4.6",
+      "reviewCount":"29"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-effects">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="grid-noise"></div>
+  </div>
+
+  <div class="laser-layer">
+    <div class="laser l1"></div>
+    <div class="laser l2"></div>
+    <div class="laser l3"></div>
+    <div class="laser l4"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+  </div>
+
+  <div class="stars-layer">
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-shell container">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <small>premium beauty destination</small>
+          <strong>Ece Beauty</strong>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#anasayfa">ana sayfa</a>
+        <a href="#hakkinda">hakkında</a>
+        <a href="#hizmetler">hizmetler</a>
+        <a href="#deneyim">deneyim</a>
+        <a href="#yorumlar">yorumlar</a>
+        <a href="#iletisim">iletişim</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn secondary" href="tel:+905384367746">✦ ara</a>
+        <a class="btn primary" href="https://wa.me/905384367746" target="_blank" rel="noopener">✦ whatsapp</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="anasayfa">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> eyüpsultan premium güzellik merkezi</div>
+        <h1 class="display">
+          kırmızı ışığın içinde
+          <span class="script">ince detaylar</span>
+          <span class="line2">kusursuz güzellik ritüeline dönüşüyor</span>
+        </h1>
+        <p>
+          ece beauty modern güzellik uygulamalarını yalnızca işlem olarak değil premium bir deneyim olarak sunar lazer estetiğinden kaş ve kirpik tasarımına kadar her dokunuş daha bakımlı daha net daha seçkin bir görünüm hedefler burada sonuç sadece güzel değil güçlü ve profesyonel görünür
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://wa.me/905384367746" target="_blank" rel="noopener">✦ randevu al</a>
+          <a class="btn secondary" href="#hizmetler">✦ hizmetleri incele</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>4 6</strong>
+            <span>yüksek memnuniyet puanıyla ilk bakışta güven oluşturan premium algı</span>
+          </div>
+          <div class="stat">
+            <strong>29</strong>
+            <span>güzellik sektöründe karar sürecini hızlandıran görünür sosyal kanıt etkisi</span>
+          </div>
+          <div class="stat">
+            <strong>08 00 22 00</strong>
+            <span>haftanın her günü uzun çalışma saatiyle konforlu randevu planlaması</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-card">
+          <div class="needle"></div>
+          <div class="beauty-glow"></div>
+          <div class="beauty-shape"></div>
+          <div class="overlay-boxes">
+            <div class="quote-card">
+              <div class="label">signature beauty aura</div>
+              <h3>lazer etkisindeki kırmızı enerjiyi zarif güzellik dokunuşlarıyla buluşturan rafine merkez</h3>
+              <p>
+                ece beautyde atmosfer steril ve profesyonel çizgiyi kaybetmeden daha lüks daha feminen ve daha dikkat çekici bir güzellik sahnesine dönüşür
+              </p>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong class="script">laser</strong>
+                <span>yüksek dikkat hissi veren kırmızı ışık diliyle güçlü premium etki</span>
+              </div>
+              <div class="mini-card">
+                <strong class="script">detail</strong>
+                <span>kaş kirpik ve kalıcı işlemlerde ölçülü ama çarpıcı estetik yaklaşım</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="hakkinda">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">marka kimliği</span>
+          <h2 class="display">modern güzellik uygulamalarını lüks deneyimle birleştiren güçlü salon karakteri</h2>
+        </div>
+        <p>
+          ece beauty klasik bir güzellik merkezi hissinden uzak premium atmosferiyle ayrışır kırmızı vurgular kontrollü ışık kullanımı ve seçkin tipografi dili sayesinde marka ilk saniyede daha iddialı daha profesyonel ve daha pahalı bir izlenim bırakır
+        </p>
+      </div>
+      <div class="divider reveal"></div>
+      <div class="signature-grid">
+        <div class="glass signature-copy reveal">
+          <h3>güzellik uygulamalarında yalnızca sonuç değil güven hijyen ve estetik bütünlük de öne çıkar</h3>
+          <p>
+            merkezde sunulan her hizmet kaş formundan kirpik etkisine lazer odağından kalıcı makyaj görünümüne kadar tek tek planlanmış bir güzellik kompozisyonu yaratır amaç müşterinin içeri girdiği andan çıktığı ana kadar daha bakımlı daha düzgün ve daha özgüvenli hissetmesini sağlamaktır
+          </p>
+          <div class="pill-row">
+            <span class="pill">lazer odaklı premium atmosfer</span>
+            <span class="pill">kaş ve kirpik tasarımı</span>
+            <span class="pill">kalıcı güzellik uygulamaları</span>
+            <span class="pill">hijyen ve profesyonellik</span>
+            <span class="pill">randevu dönüşüm kurgusu</span>
+          </div>
+        </div>
+        <div class="value-stack reveal">
+          <div class="value-item">
+            <strong>güçlü görünüm</strong>
+            <span>daha net çizgiler daha temiz formlar ve daha seçkin bitişlerle premium sonuç hissi</span>
+          </div>
+          <div class="value-item">
+            <strong>profesyonel akış</strong>
+            <span>müşterinin güvenle karar vermesini kolaylaştıran düzenli ve kontrollü hizmet yapısı</span>
+          </div>
+          <div class="value-item">
+            <strong>premium atmosfer</strong>
+            <span>kırmızı lazer vurgulu güçlü arka plan diliyle akılda kalan üst segment marka kimliği</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hizmetler">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">özel hizmetler</span>
+          <h2 class="display">güzellikte detay farkı yaratan premium hizmet menüsü</h2>
+        </div>
+        <p>
+          hizmet yapısı yalnızca geniş değil aynı zamanda birbirini tamamlayan şekilde planlandı böylece müşteri tek işlem için değil bütünsel bakım ve estetik dönüşüm için merkezi tercih eder
+        </p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <div class="no">01 laser care</div>
+          <h3>akne tedavileri</h3>
+          <p>cilt görünümünü daha temiz daha dengeli ve daha canlı göstermeye odaklanan profesyonel bakım yaklaşımı</p>
+        </article>
+        <article class="service reveal">
+          <div class="no">02 brow design</div>
+          <h3>iple kaş alımı ve şekillendirme</h3>
+          <p>yüz hattına göre düzenlenen daha temiz daha kontrollü ve daha zarif kaş formu için hassas uygulama</p>
+        </article>
+        <article class="service reveal">
+          <div class="no">03 permanent</div>
+          <h3>kalıcı makyaj ve microblading</h3>
+          <p>doğal ama etkileyici kalıcılık isteyen müşteriler için ölçülü ve estetik görünüm odaklı uygulamalar</p>
+        </article>
+        <article class="service reveal">
+          <div class="no">04 brow lift</div>
+          <h3>kaş laminasyonu ve güzelleştirme</h3>
+          <p>kaşları daha dolgun daha düzenli ve daha yukarı taşınmış gösteren modern güzellik dokunuşları</p>
+        </article>
+        <article class="service reveal">
+          <div class="no">05 lash effect</div>
+          <h3>kirpik lifting perma ve takma kirpik</h3>
+          <p>bakışlara daha açık daha uzun ve daha çarpıcı etki kazandıran premium kirpik hizmetleri</p>
+        </article>
+        <article class="service reveal">
+          <div class="no">06 nails ritual</div>
+          <h3>manikür ve pedikür</h3>
+          <p>bakımlı eller ve ayaklar için temiz hijyenik ve estetik sonuç odaklı profesyonel bakım süreci</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="deneyim">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">deneyim</span>
+          <h2 class="display">ilk andan itibaren daha dikkat çekici daha güven veren daha premium güzellik atmosferi</h2>
+        </div>
+        <p>
+          ece beautyde deneyim aceleci ya da karışık değil sakin kontrollü ve etkileyici bir düzende ilerler müşteri sadece hizmet almış gibi değil özel olarak düşünülmüş bir merkezden çıkmış gibi hissetmelidir
+        </p>
+      </div>
+      <div class="experience-grid">
+        <div class="experience-card reveal">
+          <h3>lazer estetiği hissi veren kırmızı ışık diliyle güçlü premium sahne</h3>
+          <p>marka görsel dili özellikle lazer çağrışımı yapan kırmızı çizgiler ve parıltılı detaylarla daha teknolojik daha iddialı ve daha üst segment bir merkez algısı kurar</p>
+          <div class="experience-list">
+            <div>steril ve profesyonel görünüm hissi</div>
+            <div>feminen ama güçlü marka karakteri</div>
+            <div>modern estetikle birleşen lüks atmosfer</div>
+          </div>
+        </div>
+        <div class="experience-card reveal">
+          <h3>müşterinin kendini daha iyi hissetmesini hedefleyen detay odaklı final etkisi</h3>
+          <p>kaş kirpik kalıcı işlem ve bakım sonrası ortaya çıkan görünüm günlük kullanımda da zarif durmalı fotoğrafta da güçlü görünmelidir yaklaşım tamamen bunun üzerine kuruldu</p>
+          <div class="experience-list">
+            <div>yüze uygun form ve denge yaklaşımı</div>
+            <div>doğallıkla dikkat çekicilik arasında premium kurgu</div>
+            <div>ilk bakışta daha bakımlı daha temiz görünüm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">görsel dünya</span>
+          <h2 class="display">markanın premium enerjisini taşıyan editoryal vitrin alanı</h2>
+        </div>
+        <p>
+          bu bölüm gerçek fotoğraflar ve uygulama sonuçları eklendiğinde ece beauty markasını çok daha üst seviyeye taşıyacak şekilde kurgulandı amaç sadece fotoğraf göstermek değil güzellik merkezinin kalitesini hissettirmek
+        </p>
+      </div>
+      <div class="showcase">
+        <div class="showcase-main reveal">
+          <div>
+            <div class="frame-tag">laser beauty scene</div>
+            <h3>kırmızı enerjinin estetik uygulamalarla birleştiği güçlü güzellik kompozisyonu</h3>
+            <p>uygulama sonuçları ve merkez fotoğrafları eklendiğinde bu alan dijital tarafta premium algıyı belirgin biçimde yükseltir özellikle lazer kaş ve kirpik hizmetlerinde güven hissini artırır</p>
+          </div>
+          <div class="beauty-abstract"></div>
+        </div>
+        <div class="showcase-side">
+          <div class="reveal" style="padding:28px;">
+            <div class="frame-tag">brow perfection</div>
+            <h3>net kaş çizgisi</h3>
+            <p>ölçülü şekillendirme ile yüz ifadesini daha temiz daha dengeli ve daha güçlü gösteren premium kaş dokunuşları</p>
+          </div>
+          <div class="reveal" style="padding:28px;">
+            <div class="frame-tag">lash glow</div>
+            <h3>bakışta derin etki</h3>
+            <p>kirpik lifting perma ve takma kirpik uygulamalarıyla daha açık daha zarif ve daha dikkat çekici bakışlar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yorumlar">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">güven ve yorumlar</span>
+          <h2 class="display">karar aşamasında en güçlü destek görünür memnuniyet</h2>
+        </div>
+        <p>
+          yüksek puan ve yorum sayısı güzellik merkezleri için en değerli güven unsurlarından biridir yeni müşteriler özellikle işlem yaptırmadan önce yorumları inceler ece beauty bu tarafta güven veren bir başlangıç avantajına sahiptir
+        </p>
+      </div>
+      <div class="reviews">
+        <article class="review reveal">
+          <div class="stars">★★★★★</div>
+          <h3>ilk bakışta güven</h3>
+          <p>4 6 puan seviyesi merkezin memnuniyet tarafında güven veren bir çizgi oluşturduğunu hissettirir</p>
+          <small>güçlü değerlendirme algısı</small>
+        </article>
+        <article class="review reveal">
+          <div class="stars">★★★★★</div>
+          <h3>sosyal kanıt etkisi</h3>
+          <p>29 yorum kararsız müşterinin merkez hakkında daha rahat fikir edinmesini sağlayan net bir dijital destek sunar</p>
+          <small>daha hızlı karar alma</small>
+        </article>
+        <article class="review reveal">
+          <div class="stars">★★★★★</div>
+          <h3>premium algı tamamlanır</h3>
+          <p>iyi tasarım güçlü hizmet listesi ve görünür yorum desteği birleştiğinde merkez çok daha profesyonel görünür</p>
+          <small>marka güveni artar</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">iletişim ve randevu</span>
+          <h2 class="display">tek dokunuşla ulaş premium bakım deneyimini planla</h2>
+        </div>
+        <p>
+          dijital tarafta dönüşümün en kritik noktası iletişimi kolaylaştırmaktır bu yüzden telefon whatsapp ve konum tek akışta toplandı müşteri karar verdiği an merkeze zahmetsiz biçimde ulaşabilsin diye her detay net kurgulandı
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="glass reveal">
+          <h3 class="display">çalışma saatleri</h3>
+          <div class="hours-list">
+            <div class="hour"><span>pazartesi</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>salı</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>çarşamba</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>perşembe</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>cuma</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>cumartesi</span><span>08 00 22 00</span></div>
+            <div class="hour"><span>pazar</span><span>08 00 22 00</span></div>
+          </div>
+        </div>
+        <div class="glass contact-box reveal">
+          <h3 class="display">merkeze ulaş</h3>
+          <p>adres telefon yön bilgisi ve randevu kanalları tek ekranda sunuldu özellikle mobil kullanıcı için sade ama premium bir rezervasyon akışı kuruldu böylece site sadece vitrin değil direkt dönüşüm aracı haline gelir</p>
+          <div class="contact-lines">
+            <div class="line">
+              <strong>telefon</strong>
+              <span><a href="tel:+905384367746">0538 436 77 46</a></span>
+            </div>
+            <div class="line">
+              <strong>instagram</strong>
+              <span><a href="https://www.instagram.com/ecesubeautystudio/" target="_blank" rel="noopener">@ecesubeautystudio</a></span>
+            </div>
+            <div class="line">
+              <strong>adres</strong>
+              <span>Çırçır Uludağ Cd No 5 34060 Eyüpsultan İstanbul</span>
+            </div>
+          </div>
+          <div class="map">
+            <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%C3%87%C4%B1r%C3%A7%C4%B1r%20Uluda%C4%9F%20Cd.%20No%3A5%2034060%20Ey%C3%BCpsultan%20%C4%B0stanbul&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">sık sorulanlar</span>
+          <h2 class="display">ilk randevu öncesi en çok merak edilenler</h2>
+        </div>
+        <p>
+          merkez profesyonel görünürken aynı zamanda net olmalı bu yüzden kullanıcıların en çok düşündüğü sorular sade ve güven veren şekilde cevaplandı böylece karar süreci daha kolay hale gelir
+        </p>
+      </div>
+      <div class="faq">
+        <article class="faq-item reveal">
+          <h3>hangi hizmetler öne çıkıyor</h3>
+          <p>kaş şekillendirme laminasyon microblading kirpik lifting kalıcı makyaj ve bakım odaklı güzellik uygulamaları öne çıkan hizmetler arasında yer alır</p>
+        </article>
+        <article class="faq-item reveal">
+          <h3>randevu için en hızlı yol ne</h3>
+          <p>telefon ya da whatsapp üzerinden doğrudan iletişim en hızlı yöntemdir mobil tarafta tek dokunuşla bağlanacak şekilde hazırlandı</p>
+        </article>
+        <article class="faq-item reveal">
+          <h3>çalışma saatleri esnek mi</h3>
+          <p>merkez haftanın her günü 08 00 ile 22 00 arasında hizmet verir bu da müşteriye geniş planlama rahatlığı sunar</p>
+        </article>
+        <article class="faq-item reveal">
+          <h3>site neden premium hissettiriyor</h3>
+          <p>kırmızı lazer animasyonları güçlü tipografi cam kartlar seçkin boşluk kullanımı ve dönüşüm odaklı yapı aynı anda çalıştığı için</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta reveal">
+        <h2 class="display">güzellik rutinini sıradan bırakma daha rafine daha dikkat çekici bir görünümle buluş</h2>
+        <p>
+          ece beauty güçlü marka atmosferi profesyonel hizmet yapısı ve premium dijital sunumuyla ilk temastan itibaren farkını hissettirir şimdi iletişime geç ve sana en uygun bakım ya da uygulama için yerini ayır
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://wa.me/905384367746" target="_blank" rel="noopener">whatsapp ile randevu</a>
+          <a class="btn secondary" href="tel:+905384367746">✦ hemen ara</a>
+          <a class="btn secondary" href="https://www.instagram.com/ecesubeautystudio/" target="_blank" rel="noopener">✦ instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Ece Beauty</strong><br>premium güzellik merkezi deneyimi<br>eyüpsultan istanbul</p>
+      </div>
+      <div class="footer-links">
+        <a href="#anasayfa">ana sayfa</a>
+        <a href="#hizmetler">hizmetler</a>
+        <a href="#yorumlar">yorumlar</a>
+        <a href="#iletisim">iletişim</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky">
+    <a class="float primary" href="https://wa.me/905384367746" target="_blank" rel="noopener"><span class="float-icon">✦</span><span>whatsapp</span></a>
+    <a class="float call" href="tel:+905384367746"><span class="float-icon">✦</span><span>ara</span></a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('show'); }
+      });
+    }, { threshold:.14 });
+    reveals.forEach(el => observer.observe(el));
+
+    let lastScroll = window.scrollY;
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', ()=>{
+      const current = window.scrollY;
+      if(current > lastScroll && current > 120){
+        navbar.classList.add('hide-nav');
+      }else{
+        navbar.classList.remove('hide-nav');
+      }
+      lastScroll = current;
+    }, { passive:true });
+
+    const moveables = document.querySelectorAll('.orb, .visual-card, .showcase-main');
+    window.addEventListener('mousemove', (e)=>{
+      const x = (e.clientX / window.innerWidth - .5);
+      const y = (e.clientY / window.innerHeight - .5);
+      moveables.forEach((el, i)=>{
+        const f = (i + 1) * 4;
+        el.style.transform = `translate3d(${x * f}px, ${y * f}px, 0)`;
+      });
+    });
+  </script>
+</body>
+</html>
